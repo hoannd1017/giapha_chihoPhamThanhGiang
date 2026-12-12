@@ -71,6 +71,22 @@ export interface PersonWithDetails extends Person {
   parents?: Person[];
 }
 
+export interface KeepAliveSettings {
+  id: number;
+  keep_alive_enabled: boolean;
+  keep_alive_interval_days: number;
+  keep_alive_last_run_at: string | null;
+  keep_alive_last_status: string | null;
+  updated_at: string;
+}
+
+export interface KeepAliveRunResult {
+  status: "disabled" | "not_due" | "ran";
+  enabled: boolean;
+  interval_days: number;
+  last_run_at: string | null;
+}
+
 export interface GalleryItem {
   id: string;
   title: string;
